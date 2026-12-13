@@ -1,0 +1,13 @@
+Ref,Qty,Part Number,Description,Package,Supplier
+U0,1,ATTINY85-20PU,8-bit AVR MCU 8KB flash 2.7-5.5V,DIP-8,Digikey
+--,1,8-pin DIP socket,IC socket for U0,DIP-8,Digikey
+C0,1,100nF ceramic,Decoupling capacitor 5.08mm pitch,THT disc,Digikey
+R1-R3,3,CFM12JT240R,240 ohm 1/2W resistor,THT axial,Digikey
+SW0,1,B3F-1000,Tactile switch SPST-NO 50mA 24V,THT,Digikey
+DA1 DA3 DA4 DA6 DAC2 DAC5,6,WP7113ID,Red LED 30mA 80mW,THT 5mm,Digikey
+BT0 BT1,2,1059,Coin cell holder 20mm,THT,Digikey
+--,2,CR2032,3V lithium coin cell,20mm,Digikey
+--,4,29311,M3 pan head screw slotted,M3,Digikey
+--,4,MHNZ-003,M3 hex nut zinc-plated,M3,Digikey
+--,1,Custom,3D-printed wreath faceplate,80mm,In-house
+--,1,Custom,Printed circuit board 80mm circular,2-layer,JLCPCB
