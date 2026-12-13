@@ -46,7 +46,7 @@ plates/                      STL files + Python generators
 1. **Order the PCB** using the Gerbers in `hardware/gerbers/`.
 2. **Assemble** following `docs/assembly-guide.pdf` or `docs/05-build-and-program.md`.
 3. **Flash the firmware:** open `firmware/` in VS Code with PlatformIO, connect a USBtiny-compatible programmer (I used a FabISP), and click Upload.
-4. **Print a front plate** from `plates/` (100% infill, 0.12 mm layers, face up).
+4. **Print a front plate** from `plates/` (15% infill)
 
 ## Bill of materials (per board)
 
