@@ -1,58 +1,83 @@
 # Christmas Ornament PCB
 
-A solderable LED ornament I designed for my university's IEEE student branch to use at a holiday soldering event. One 80 mm circular PCB supports **multiple front-plate designs** (wreath, mountain-and-stars, Bohr-model carbon atom). Each plate has its own LED layout, and students choose a theme, solder the LEDs for that layout, and screw on the matching 3D-printed plate.
+A solderable LED ornament I designed for my university's IEEE student branch holiday soldering event. One 80 mm circular PCB supports **two LED layout configurations** (DA and DC), each with its own set of footprint positions. Students populate one configuration, solder the components, and screw on a 3D-printed wreath faceplate.
 
-| | |
-|---|---|
-| ![Schematic](docs/images/Schematic.png) | ![PCB](docs/images/Christmas_Ornament_PCB.png) |
-| Schematic (Altium Designer) | PCB Layout (Altium Designer) |
+Built for 60 boards at $9.25 each. Rev C.
 
-> **TODO:** add `docs/images/assembled_lit.jpg`, `docs/images/pcb_front.jpg`, and a short GIF of each lighting mode.
+## Two configurations, one board
+
+The PCB has 12 LED footprints on 6 charlieplex addresses. Each address has two physical footprint positions:
+
+- **DA (wreath):** DA1, DAC2, DA3, DA4, DAC5, DA6. LEDs arranged in a ring around the perimeter. This is the **primary and tested configuration** with a matching wreath faceplate.
+- **DC (center):** DC1, DC3, DC4, DC6 plus the shared DAC2 and DAC5 sites. LEDs arranged toward the center of the board. This layout was explored but did not produce good results and is not recommended.
+
+**Use one configuration only. Do not mix DA and DC positions.** The firmware works with either configuration since an empty footprint is just an open circuit.
 
 ## Highlights
 
-- **Single PCB, multiple designs:** 12 LED footprints but only **3 MCU pins**. Each charlieplex address has two footprints (one per design region), so any plate layout works with the same firmware.
-- **ATtiny85 at 1 MHz** on a coin cell, with peripherals disabled and a true **power-down off mode (~0.1 µA)**.
+- **Single PCB, two designs:** 12 LED footprints but only **3 MCU pins**. Each charlieplex address has two footprints (one per design region), so either layout works with the same firmware.
+- **ATtiny85 at 1 MHz** on two parallel CR2032 coin cells, with peripherals disabled and a true **power-down off mode (~0.1 ÂµA)**.
 - **Four modes on one button:** all-on, organic fade, wreath shimmer, off. The last lit mode is saved in EEPROM.
 - **Software PWM over charlieplexing:** 32 brightness levels per LED, and only one LED is ever on at a time, which keeps peak current low.
 - **Parametric 3D-printed front plate:** a Python script turns the board's LED and screw coordinates into a watertight STL with light-tuned thickness, back-side light pockets, and through-hole "berries."
+- **Full assembly guide:** an 11-page illustrated step-by-step guide for students with no prior soldering experience (see `docs/assembly-guide.pdf`).
 
 ## Repository layout
 
 ```
-├── docs/
-│   ├── 01-design-decisions.md   Why charlieplexing, why ATtiny, power budget
-│   ├── 02-hardware.md           Schematic notes, charlieplex table, BOM, mechanical
-│   ├── 03-firmware.md           Architecture, modes, tuning knobs
-│   ├── 04-front-plates.md       Plate options explored, light-transmission design
-│   ├── 05-build-and-program.md  Assembly steps, flashing with a FabISP
-│   ├── 06-lessons-learned.md    Bugs hit during bring-up and how they were fixed
-│   └── images/
-├── firmware/                    PlatformIO project (VS Code)
-├── hardware/                    Altium sources, Gerbers, BOM (see hardware/README.md)
-└── plates/                      STL files + Python generators
+â”œâ”€â”€ docs/
+â”‚   â”œâ”€â”€ 01-design-decisions.md   Why charlieplexing, why ATtiny, power budget
+â”‚   â”œâ”€â”€ 02-hardware.md           Schematic notes, charlieplex table, BOM, mechanical
+â”‚   â”œâ”€â”€ 03-firmware.md           Architecture, modes, tuning knobs
+â”‚   â”œâ”€â”€ 04-front-plates.md       Plate options explored, light-transmission design
+â”‚   â”œâ”€â”€ 05-build-and-program.md  Assembly steps, flashing with a FabISP
+â”‚   â”œâ”€â”€ 06-lessons-learned.md    Bugs hit during bring-up and how they were fixed
+â”‚   â”œâ”€â”€ assembly-guide.pdf       Illustrated student assembly guide (wreath/DA config)
+â”‚   â””â”€â”€ images/
+â”œâ”€â”€ firmware/                    PlatformIO project (VS Code)
+â”œâ”€â”€ hardware/                    Altium sources, Gerbers, BOM (see hardware/README.md)
+â””â”€â”€ plates/                      STL files + Python generators
 ```
 
 ## Quick start
 
 1. **Order the PCB** using the Gerbers in `hardware/gerbers/`.
-2. **Assemble** following [docs/05-build-and-program.md](docs/05-build-and-program.md).
+2. **Assemble** following `docs/assembly-guide.pdf` or `docs/05-build-and-program.md`.
 3. **Flash the firmware:** open `firmware/` in VS Code with PlatformIO, connect a USBtiny-compatible programmer (I used a FabISP), and click Upload.
 4. **Print a front plate** from `plates/` (100% infill, 0.12 mm layers, face up).
+
+## Bill of materials (per board)
+
+| Ref | Part | Description | Qty |
+|---|---|---|---|
+| U0 | ATTINY85-20PU | 8-bit AVR MCU, DIP-8 | 1 |
+| C0 | 100 nF ceramic | Decoupling cap, 5.08 mm pitch, THT | 1 |
+| R1â€“R3 | CFM12JT240R | 240 Î©, 1/2 W resistor | 3 |
+| SW0 | B3F-1000 | Tactile switch, SPST-NO, THT | 1 |
+| DA* | WP7113ID | Red LED, 30 mA, THT (6 per config) | 6 |
+| BT0, BT1 | 1059 | Coin cell holder, 20 mm, THT | 2 |
+| â€” | CR2032 | 3 V lithium coin cell | 2 |
+| â€” | 29311 | M3 pan head screw, slotted | 4 |
+| â€” | MHNZ-003 | M3 hex nut, zinc-plated | 4 |
+| â€” | Custom | 3D-printed wreath faceplate | 1 |
+| â€” | 8-pin DIP socket | IC socket for U0 | 1 |
+
+**Cost per board:** $9.25 (at 60-board build quantity, Rev C)
 
 ## Status
 
 | Item | Status |
 |---|---|
-| PCB rev A | Fabricated and working |
+| PCB rev C | Fabricated, 60 boards built |
 | Firmware (4 modes, sleep) | Working on hardware |
-| Wreath plate | v4 generated, test print pending |
-| Mountain and Bohr plates | Planned |
-| Battery-life measurement | TODO (see power budget in docs/01) |
+| Wreath plate (DA config) | Printed and used at event |
+| DC config plate | Explored, not pursued |
+| Assembly guide | Complete, 11 pages with photos |
+| Event | Held at IEEE Penn State Harrisburg, Dec 2026 |
 
 ## Skills demonstrated
 
-Schematic capture and PCB layout (Altium), low-power embedded C on bare AVR registers, charlieplex multiplexing, interrupt-driven input, hardware bring-up and debugging, DFM for hand assembly, parametric CAD in Python, and documenting it all for someone else to rebuild.
+Schematic capture and PCB layout (Altium), low-power embedded C on bare AVR registers, charlieplex multiplexing, interrupt-driven input, hardware bring-up and debugging, DFM for hand assembly, parametric CAD in Python, BOM management and costing for a 60-unit production run, writing a step-by-step assembly guide, and running the event.
 
 ## License
 
