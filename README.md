@@ -2,8 +2,7 @@
 
 A solderable LED ornament I designed for my university's IEEE student branch holiday soldering event. One 80 mm circular PCB supports **two LED layout configurations** (DA and DC), each with its own set of footprint positions. Students populate one configuration, solder the components, and screw on a 3D-printed wreath faceplate.
 
-<!-- assembled ornament photo -->
-![Assembled ornament](docs/images/assembled_front.jpg)
+![Assembled ornament with LEDs on](docs/images/assembled_front.jpg)
 
 ## Two configurations, one board
 
@@ -14,8 +13,7 @@ The PCB has 12 LED footprints on 6 charlieplex addresses. Each address has two p
 
 **Use one configuration only. Do not mix DA and DC positions.** The firmware works with either configuration since an empty footprint is just an open circuit.
 
-<!-- bare PCB front showing DA and DC positions labeled -->
-![PCB front](docs/images/pcb_front.jpg)
+![PCB LED face showing DA and DC positions](docs/images/pcb_front.jpg)
 
 ## Highlights
 
@@ -25,9 +23,6 @@ The PCB has 12 LED footprints on 6 charlieplex addresses. Each address has two p
 - **Software PWM over charlieplexing:** 32 brightness levels per LED, and only one LED is ever on at a time, which keeps peak current low.
 - **Parametric 3D-printed front plate:** a Python script turns the board's LED and screw coordinates into a watertight STL with light-tuned thickness, back-side light pockets, and through-hole "berries."
 - **Full assembly guide:** an 11-page illustrated step-by-step guide for students with no prior soldering experience (see `docs/assembly-guide.pdf`).
-
-<!-- lit ornament in the dark showing LED glow through the plate -->
-![Ornament lit](docs/images/assembled_lit.jpg)
 
 ## Repository layout
 
@@ -55,10 +50,12 @@ plates/                      STL files + Python generators
 
 ## Bill of materials (per board)
 
+![Kit flatlay with all components](docs/images/kit_flatlay.jpg)
+
 | Ref | Part | Description | Qty |
 |---|---|---|---|
-| -- | ATTINY85-20PU | 8-bit AVR MCU, DIP-8 | 1 |
-| U0 | 8-pin DIP socket | IC socket for U0 | 1 |
+| U0 | ATTINY85-20PU | 8-bit AVR MCU, DIP-8 | 1 |
+| -- | 8-pin DIP socket | IC socket for U0 | 1 |
 | C0 | 100 nF ceramic | Decoupling cap, 5.08 mm pitch, THT | 1 |
 | R1-R3 | CFM12JT240R | 240 ohm, 1/2 W resistor | 3 |
 | SW0 | B3F-1000 | Tactile switch, SPST-NO, THT | 1 |
@@ -79,9 +76,6 @@ plates/                      STL files + Python generators
 | DC config plate | Explored, not pursued |
 | Assembly guide | Complete, 11 pages with photos |
 | Event | Held at IEEE Penn State Harrisburg |
-
-<!-- event photo showing students soldering -->
-![Event](docs/images/event.jpg)
 
 ## Skills demonstrated
 
