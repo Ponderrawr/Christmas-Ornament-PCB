@@ -50,6 +50,8 @@ plates/                      STL files + Python generators
 
 ## Bill of materials (per board)
 
+*Kit shown with prototype resistors. Production kits use 240 ohm (Red-Yellow-Brown-Gold).*
+
 ![Kit flatlay with all components](docs/images/kit_flatlay.jpg)
 
 | Ref | Part | Description | Qty |
@@ -65,17 +67,6 @@ plates/                      STL files + Python generators
 | -- | 29311 | M3 pan head screw, slotted | 4 |
 | -- | MHNZ-003 | M3 hex nut, zinc-plated | 4 |
 | -- | Custom | 3D-printed wreath faceplate | 1 |
-
-## Status
-
-| Item | Status |
-|---|---|
-| PCB | Fabricated and working |
-| Firmware (4 modes, sleep) | Working on hardware |
-| Wreath plate (DA config) | Printed and used at event |
-| DC config plate | Explored, not pursued |
-| Assembly guide | Complete, 11 pages with photos |
-| Event | Held at IEEE Penn State Harrisburg |
 
 ## Skills demonstrated
 
