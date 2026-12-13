@@ -57,8 +57,8 @@ plates/                      STL files + Python generators
 
 | Ref | Part | Description | Qty |
 |---|---|---|---|
-| U0 | ATTINY85-20PU | 8-bit AVR MCU, DIP-8 | 1 |
-| -- | 8-pin DIP socket | IC socket for U0 | 1 |
+| -- | ATTINY85-20PU | 8-bit AVR MCU, DIP-8 | 1 |
+| U0 | 8-pin DIP socket | IC socket for U0 | 1 |
 | C0 | 100 nF ceramic | Decoupling cap, 5.08 mm pitch, THT | 1 |
 | R1-R3 | CFM12JT240R | 240 ohm, 1/2 W resistor | 3 |
 | SW0 | B3F-1000 | Tactile switch, SPST-NO, THT | 1 |
