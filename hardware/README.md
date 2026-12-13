@@ -1,7 +1,5 @@
 # Hardware files
 
-Export these from Altium and commit them here:
-
 | File | How to export |
 |---|---|
 | `altium/` | The whole project folder (`.PrjPcb`, `.SchDoc`, `.PcbDoc`) |
